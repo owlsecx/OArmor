@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oarmor"
+version = "1.1"
+description = "OArmor: ARP packet crafter and network prober (request/reply/gratuitous/probe/decode/sweep). Part of the OwlSec Toolkit."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OArmor = "oarmor.cli:main"
+
+[tool.setuptools]
+packages = ["oarmor"]
