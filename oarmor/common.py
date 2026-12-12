@@ -8,7 +8,7 @@
 #              Binary + Hex + TXT export.
 #  Developer : khaled.s.haddad
 #  Website   : owlsec.org
-#  Version   : v1.1
+#  Version   : v1.0
 #  Year      : 2026
 # ============================================================
 #
@@ -40,7 +40,7 @@ from pathlib import Path
 TOOL    = "OArmor"
 
 
-VERSION = "v1.1"
+VERSION = "v1.0"
 
 
 DEV     = "khaled.s.haddad"
