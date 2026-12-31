@@ -1,3 +1,6 @@
+from .interrupt import single_interrupt
+from .common import SITE
+from .common import DEV
 from .common import *  # noqa: F401,F403
 from .actions import action_decode, action_gratuitous, action_interfaces, action_probe, action_reply, action_request, action_sweep
 from .net import print_interfaces
@@ -106,9 +109,15 @@ def parse_args(argv=None):
 
 
 def main():
+    single_interrupt()
     args = parse_args()
     if args.interfaces:
         print(f"{TOOL} {VERSION} — interfaces:")
         print_interfaces()
         return
-    main_menu()
+    try:
+        main_menu()
+    except KeyboardInterrupt:
+        clear()
+        print(color(f"\n  [!] OArmor interrupted.  {DEV}  ·  {SITE}\n", C.YELLOW))
+        sys.exit(0)

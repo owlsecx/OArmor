@@ -44,9 +44,10 @@ def _post_craft(frame: ARPFrame):
         print(f"  {color('[2]', C.GREEN)} Hex (.hex)")
         print(f"  {color('[3]', C.GREEN)} TXT report (.txt)")
         print(f"  {color('[4]', C.GREEN)} All formats")
+        print(f"  {color('[5]', C.GREEN)} HTML report (.html)")
         fc  = _ask("Format", "4")
         fmt = {"1": "bin", "2": "hex",
-               "3": "txt", "4": "all"}.get(fc, "all")
+               "3": "txt", "4": "all", "5": "html"}.get(fc, "all")
         save_frame(frame, fmt)
 
     print(SEP)

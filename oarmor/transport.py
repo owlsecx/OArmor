@@ -1,4 +1,5 @@
 from .common import *  # noqa: F401,F403
+from .htmlkit import html_page, html_table
 from .arp import ARPFrame
 from .net import bytes_to_mac, iface_exists
 from .ui import _err, _ok, _warn
@@ -68,8 +69,27 @@ def transmit_frame(frame: ARPFrame,
 #  SAVE FRAME
 # ═══════════════════════════════════════════════════════════════
 
+def frame_page(frame: ARPFrame) -> str:
+    """HTML report of one frame."""
+    op_name = {1: "REQUEST", 2: "REPLY"}.get(frame.operation, str(frame.operation))
+    body = "<h2>Fields</h2>\n" + html_table(("Field", "Value"), [
+        ("Operation", f"{frame.operation} ({op_name})"),
+        ("Ethernet source", bytes_to_mac(frame.eth_src)),
+        ("Ethernet destination", bytes_to_mac(frame.eth_dst)),
+        ("Sender MAC", bytes_to_mac(frame.sender_mac)), ("Sender IP", frame.sender_ip),
+        ("Target MAC", bytes_to_mac(frame.target_mac)), ("Target IP", frame.target_ip),
+        ("Size", f"{len(frame.raw)} bytes")])
+    parts = [("Ethernet header", frame.raw[:14]), ("ARP packet", frame.raw[14:42]),
+             ("Padding", frame.raw[42:])]
+    body += "<h2>Bytes</h2>\n" + html_table(("Part", "Offset", "Hex"), [
+        (name, f"0x{i:04x}", (data[i:i+16].hex(" "), "b"))
+        for name, data in parts for i in range(0, len(data), 16)])
+    return html_page(TOOL, VERSION, f"{DEV} · {SITE}", "ARP Frame Report",
+                     [("Type", frame.frame_type.upper()), ("Time", frame.ts)], body)
+
+
 def save_frame(frame: ARPFrame, fmt: str):
-    """Save the frame to oarmor_reports/ in bin, hex, txt, or all formats."""
+    """Save the frame to oarmor_reports/ in bin, hex, txt, html, or all formats."""
     try:
         REPORT_DIR.mkdir(exist_ok=True)
     except OSError as e:
@@ -143,6 +163,11 @@ def save_frame(frame: ARPFrame, fmt: str):
                 f"{TOOL}  ·  {DEV}  ·  {SITE}",
             ]
             out.write_text("\n".join(lines), encoding="utf-8")
+            saved.append(str(out))
+
+        if fmt in ("html", "all"):
+            out = REPORT_DIR / f"oarmor_{stamp}.html"
+            out.write_text(frame_page(frame), encoding="utf-8")
             saved.append(str(out))
     except OSError as e:
         _err(f"Write error: {e}")

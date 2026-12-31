@@ -5,10 +5,10 @@
 #  Purpose   : Craft and transmit ARP Request / Reply /
 #              Gratuitous / Probe frames. Network ARP sweep,
 #              OUI vendor lookup, hex decode, colored dump,
-#              Binary + Hex + TXT export.
+#              Binary + Hex + TXT + HTML export.
 #  Developer : khaled.s.haddad
 #  Website   : owlsec.org
-#  Version   : v1.0
+#  Version   : v2.0.0
 #  Year      : 2026
 # ============================================================
 #
@@ -40,7 +40,7 @@ from pathlib import Path
 TOOL    = "OArmor"
 
 
-VERSION = "v1.0"
+VERSION = "v2.0.0"
 
 
 DEV     = "khaled.s.haddad"

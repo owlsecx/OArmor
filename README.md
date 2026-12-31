@@ -3,17 +3,17 @@
 <p align="center"><b>ARP Packet Crafter &amp; Network Prober</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000" alt="Category ONet"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3"/>
-  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OArmor/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OArmor/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -43,7 +43,7 @@ OArmor builds raw ARP frames byte by byte and puts them on the wire — or decod
 | **Decode**      | paste raw hex, get a labelled Ethernet + ARP breakdown with vendor lookup |
 | **Sweep**       | walk a subnet with requests to map live hosts |
 
-Every crafted frame can be printed as an annotated hex dump, saved (`.bin` / `.hex` / `.txt`), or transmitted (needs root for the raw socket).
+Every crafted frame can be printed as an annotated hex dump, saved (`.bin` / `.hex` / `.txt` / `.html`), or transmitted (needs root for the raw socket).
 
 ---
 
@@ -57,7 +57,7 @@ Every crafted frame can be printed as an annotated hex dump, saved (`.bin` / `.h
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OArmor` from the
-[v1.0 release](https://github.com/owlsecx/OArmor/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OArmor/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OArmor
@@ -100,9 +100,11 @@ oarmor/
 oarmor/__init__.py
 oarmor/__main__.py
 oarmor/actions.py
+oarmor/interrupt.py
 oarmor/arp.py
 oarmor/cli.py
 oarmor/common.py
+oarmor/htmlkit.py
 oarmor/net.py
 oarmor/prompt.py
 oarmor/transport.py

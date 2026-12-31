@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oarmor"
-version = "1.0"
+version = "2.0.0"
 description = "OArmor: ARP packet crafter and network prober (request/reply/gratuitous/probe/decode/sweep). Part of the OwlSec Toolkit."
 readme = "README.md"
 requires-python = ">=3.8"
